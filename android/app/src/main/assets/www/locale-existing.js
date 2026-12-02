@@ -16853,7 +16853,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "OBS virtual camera": "OBS 虚拟摄像头",
       "OSC pad": "OSC 控制板",
       "On air": "直播指示",
-      "One AI usage limit as a compact ring with the pace marker.": "用一个圆环显示单项 AI 配额，并标记当前用量进度。",
+      "One AI usage limit as a compact ring with the pace marker.": "圆环显示单项 AI 配额的已用比例，刻度标出本周期已过去的时间比例。",
       "One colour": "单色",
       "One graphics card in depth: load, VRAM, temperatures, power, clocks, fan and driver. NVIDIA, AMD and Intel.": "查看显卡的负载、显存、温度、功耗、频率、风扇和驱动。支持 NVIDIA、AMD 和 Intel。",
       "One live value with a sparkline.": "带迷你趋势图的实时数值。",

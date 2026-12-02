@@ -55,6 +55,23 @@ test('a small agenda shows relative times in the panel language', async ({ page 
   await expect(sub).not.toHaveText(/Heute/);
 });
 
+test('Next up preserves braces in the event title and follows the translated placeholder order', async ({ page }) => {
+  await show(page, [{ id: 'nu', type: 'nextup', x: 0, y: 0, w: 6, h: 3, options: {} }], { language: 'tr' });
+  await expect(page.locator('.w-nextup')).toBeVisible();
+  const startTime = await page.evaluate(async () => {
+    const { D, emit, fmtHM } = await import('/panel/main.js');
+    const now = Date.now();
+    const nextStart = now + 60 * 60e3;
+    D.calendar = { updated: now, events: [
+      { title: 'Current event', start: now - 15 * 60e3, end: now + 15 * 60e3 },
+      { title: 'Review {time}', start: nextStart, end: nextStart + 30 * 60e3 },
+    ] };
+    emit('calendar');
+    return fmtHM(new Date(nextStart));
+  });
+  await expect(page.locator('.nu-meta')).toContainText(`ardından ${startTime} saatinde Review {time}`);
+});
+
 test('the breathe widget greets in the panel language before the first tap', async ({ page }) => {
   await show(page, [{ id: 'br', type: 'breathe', x: 0, y: 0, w: 4, h: 2, options: {} }]);
   await expect(page.locator('.br-w')).toHaveText('Tippen zum Starten');
